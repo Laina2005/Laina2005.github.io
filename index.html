@@ -278,6 +278,10 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
 }
 .card .body{font-size:.875rem;line-height:1.85;color:#4b5563;flex:1}
 .card .body b{color:var(--ink);font-weight:650}
+.exp-list{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.exp-list li{position:relative;padding-left:13px;font-size:.875rem;line-height:1.85;color:#4b5563}
+.exp-list li::before{content:"";position:absolute;left:0;top:.78em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.exp-list strong{color:var(--ink);font-weight:650}
 .card .result{
   margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
   font-size:.845rem;line-height:1.8;color:#374151;
@@ -477,7 +481,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
   .praise{padding:18px 20px;font-size:.9rem}
 }
 /* 小屏时导航文字缩写为短标签 */
-@media (max-width:480px){
+@media (max-width:620px){
   .nav-links a[data-short] span{display:none}
   .nav-links a[data-short]::after{content:attr(data-short)}
 }
@@ -503,7 +507,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
   .nav{background:rgba(11,14,20,.82)}
   .hero::before{background-image:radial-gradient(circle,#2a3040 1px,transparent 1px)}
   .intro p{color:#c4cad4}
-  .card .body,.praise{color:#b6bcc6}
+  .card .body,.exp-list li,.praise{color:#b6bcc6}
   .praise{background:var(--soft)}
   .video-slot{background:linear-gradient(180deg,#0f131a,#0c0f15);border-color:#2a3040}
   .tools span{background:#191e28;color:#9aa0a6}
@@ -567,15 +571,15 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
 
         <div class="intro">
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-          <p>我是莱娜，中山大学遥感科学与技术 2024 级本科生。我的工作方式可以概括为：先统一口径，再推进执行，最后用结果复盘。</p>
-          <p>遥感训练让我长期面对多源、异构、缺失的数据，也让我习惯先处理数据质量与口径问题，再进行分析。我擅长处理「数据口径不齐、跨团队协同不畅」这类问题：先把单位、字段、缺失值与验收标准对齐，再用 Python / GIS 将分析转化为可复核的结论与看板。项目层面，我完成过多源海平面数据融合与趋势建模、城市中心分级和影像分类。</p>
-          <p>两段实习让我把这些方法应用于真实业务：在宇灵无限科技（Skyris），我用 3 项校验规则把标注数据的周均人工抽检由 4 小时降至 1.5 小时；在成都绘声有限公司，我把 POI、路网与 4 类功能区数据构建为 500 m 网格的配送压力指数，为站点选址与骑手调度提供依据。</p>
-          <p>目前寻找长期实习（六个月及以上），希望从具体项目做起，把多源数据整理、项目执行与经营分析的经验用于真实业务。</p>
+          <p>我是莱娜，中山大学遥感科学与技术 2024 级本科生。做项目时我一般先看数据本身：单位、字段、缺失值、时间基准对不对，再决定用什么方法。</p>
+          <p>遥感专业的数据大多是多源、异构、经常缺测的，这让我养成了先处理数据质量、再做分析的习惯。两段实习里，我处理最多的是三类问题：标注口径不统一、不同数据源的坐标系和字段对不上、多个项目的交付节点互相挤。我的做法通常是把规则、底表和验收清单先落下来，再用 Python / GIS 把分析做成能复核的图和表。</p>
+          <p>在宇灵无限科技（Skyris），我用 3 项校验规则把标注数据的周均人工抽检从 4 小时降到 1.5 小时，复检准确率从 82% 提到 94%；在成都绘声，我把 POI、路网和 4 类功能区数据做成 500 m 网格的配送压力指数，用来判断哪些站点需要补运力。</p>
+          <p>目前开放长期实习（六个月及以上），数据治理、空间分析、项目推进和 AI 协作都可以谈。</p>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-          <p class="en">I am Lena, a third-year undergraduate student in Remote Sensing Science and Technology at Sun Yat-sen University (2024 intake). My working method can be summarized in three steps: align definitions first, move execution forward, and review the outcome.</p>
-          <p class="en">My training in remote sensing has exposed me to multi-source, heterogeneous, and incomplete data, and has taught me to resolve data-quality and definition issues before starting any analysis. I specialize in problems such as inconsistent data definitions and poor cross-team alignment: I first align units, fields, missing-value handling, and acceptance criteria, then use Python and GIS to turn the analysis into reviewable conclusions and dashboards. At the project level, I have completed multi-source sea-level data fusion and trend modeling, urban-center grading, and image classification.</p>
-          <p class="en">My two internships allowed me to apply these methods to real business. At Yuling Infinite Technology (Skyris), I used three validation rules to reduce weekly manual inspection of annotation data from four hours to 1.5 hours. At Chengdu Huisheng Co., Ltd., I built a delivery-pressure index on a 500 m grid from POI, road-network, and four types of functional-area data, providing a basis for site selection and rider dispatch.</p>
-          <p class="en">I am looking for a long-term internship (six months or more) and hope to start from concrete projects, applying my experience in multi-source data organization, project execution, and business analysis to real business problems.</p>
+          <p class="en">I am Lena, a third-year undergraduate in Remote Sensing Science and Technology at Sun Yat-sen University (2024 intake). I usually start a project by checking the data itself: units, fields, missing values, and time baselines, then decide on the method.</p>
+          <p class="en">Remote sensing data is often multi-source, heterogeneous, and incomplete. That has taught me to fix data quality before analysis. In my two internships, the problems I handled most were inconsistent annotation definitions, mismatched coordinate systems and fields across data sources, and delivery schedules that collided. My usual approach is to put rules, a reusable base table, and an acceptance checklist in place first, then use Python and GIS to turn the analysis into figures and tables that can be checked.</p>
+          <p class="en">At Yuling Infinite Technology (Skyris), I used three validation rules to cut weekly manual inspection of annotation data from four hours to 1.5 hours and raised re-check accuracy from 82% to 94%. At Chengdu Huisheng, I built a delivery-pressure index on a 500 m grid from POI, road-network, and four types of functional-area data to decide which stations needed more capacity.</p>
+          <p class="en">I am open to a long-term internship (six months or more) in data governance, spatial analysis, project delivery, or AI-assisted work.</p>
         </div>
 
         <div class="contact-row">
@@ -612,7 +616,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
         <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
         <h2>实习经历</h2>
         <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-        <p class="sec-sub">两段实习：一段在 AI 硬件公司做产品数据与项目支持，一段在项目型公司做配送压力评估与经营分析。</p>
+        <p class="sec-sub">两段实习：一段在 AI 硬件公司治理 3 条产品线的标注质量，一段在项目型公司做配送压力评估、项目验收与经营分析。</p>
       </div>
       <div class="cards cards-2">
         <article class="card">
@@ -622,14 +626,19 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
             <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
             <span class="role">2026.06 – 2026.09</span>
           </div>
-          <p class="exp-dir">主线：AI 产品数据质量与项目支持</p>
+          <p class="exp-dir">3 条 AI 产品线的标注质量治理 · 2 个交付项目 · BOOBOO 冷启动</p>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-          <div class="tools"><span>Python</span><span>数据清洗</span><span>质量看板</span><span>项目协同</span><span>用户反馈</span></div>
+          <div class="tools"><span>Python</span><span>SQL</span><span>数据清洗</span><span>质量看板</span><span>项目协同</span><span>用户反馈</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            <p><strong>数据侧</strong>：清洗 3 条产品线数据，建立 3 项校验规则；周均抽检 <b>4h→1.5h</b>，复检准确率 <b>82%→94%</b>。</p>
-            <p><strong>项目侧</strong>：跟进 2 个交付项目，拆解 18 项任务，标记 3 个延期风险，整理 12 份文档，组织 6 次评审。</p>
-            <p><strong>延伸侧（运营）</strong>：参与 BOOBOO 内测，招募 50 名种子用户，归因 120+ 条反馈，产出 15 篇内容，转化 4.2%，私域 800+，留存 28%→41%。</p>
+            <ul class="exp-list">
+              <li><strong>标注质量治理。</strong>接手时 3 条产品线标注口径不统一，人工抽检每周 4 小时。把字段完整性、重复率、标签一致性拆成 3 项校验规则，写成脚本前置到新批次，再按批次抽检；周均抽检降到 <b>1.5 小时</b>，复检准确率从 <b>82% 到 94%</b>，返修周期从 3 天压到 2 天。</li>
+              <li><strong>错标定位。</strong>错标集中在少数类别，人工排查慢。用 Python 和 SQL 按品类、标注员、批次三个维度聚合，定位 2 类高频错标，回溯标注规范并调整判定口径；复检用同一批样本重跑，避免换样本造成口径漂移。</li>
+              <li><strong>质量看板。</strong>返修进度靠人问，异常发现滞后。搭质量看板按周跟踪准确率、漏标率、返修率，异常清单定位到批次和责任人；每周复盘把异常拆成规范不清、样本不足、标注失误三类，分别定动作。异常返修率从 <b>20% 降到 15%</b>，跨团队重复确认从每周 5 次降到 2 次。</li>
+              <li><strong>项目协同。</strong>2 个项目并行，需求确认、标注、质检、验收节点容易互相挤。把项目拆成 4 个阶段、18 项任务，每阶段设可检查节点，用看板和周报同步；会后 24 小时内把评审结论转成带负责人和截止日的待办。提前拦下 3 个延期风险，2 个项目 <b>100% 按期交付</b>，资料查找从 20 分钟降到 5 分钟。</li>
+              <li><strong>BOOBOO 冷启动。</strong>把 50 名种子用户按独居、养宠、科技尝鲜分成 3 层，拆 20 篇同类笔记做选题库，搭小红书、视频号、社群 3 条渠道，固定周一选题、周三发布、周五复盘。单篇互动率从 <b>8% 到 23%</b>，私域从 0 到 <b>800+</b>，产出 15 篇内容，转化率 4.2%。</li>
+              <li><strong>反馈归因。</strong>120+ 条内测反馈按情感交互、飞行体验、噪音、价格四类归因，整理成带频次和场景的问题池，推动 3 个问题进入迭代；按周使用频次把用户分高、中、低三层，低活配召回内容，高活开功能共创，次月留存从 <b>28% 到 41%</b>。</li>
+            </ul>
           </div>
         </article>
         <article class="card">
@@ -639,14 +648,20 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
             <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
             <span class="role">2025.01 – 2025.04</span>
           </div>
-          <p class="exp-dir">主线：配送压力评估与项目交付</p>
+          <p class="exp-dir">配送压力评估 · 3 个项目经营分析 · 投标与成本测算</p>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-          <div class="tools"><span>Python</span><span>ArcGIS</span><span>Excel</span><span>交付验收</span><span>经营复盘</span></div>
+          <div class="tools"><span>Python</span><span>ArcGIS</span><span>Excel</span><span>交付验收</span><span>经营复盘</span><span>成本测算</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            <p><strong>数据侧</strong>：接入 POI、路网与 4 类功能区，构建 500 m 网格 DPI，划分 <b>5 级压力区</b>，输出 4 套专题图。</p>
-            <p><strong>项目侧</strong>：拆解 3 阶段 9 项任务，统一 3 类数据源口径，完成 4 套图 + 1 份说明验收，维护 3 个项目台账。</p>
-            <p><strong>延伸侧（经营分析）</strong>：提出站点选址与骑手调度建议，整理客户需求清单，完成成本测算与月度经营复盘。</p>
+            <ul class="exp-list">
+              <li><strong>配送压力评估。</strong>站点选址和调度长期靠经验，缺少量化口径。整合 POI、路网和宿舍、教学楼、食堂、体育馆 4 类功能区数据，按 500 m 网格做核密度分析并归一化，构建配送压力指数 DPI，划分 <b>5 级压力区</b>，输出 4 套专题图；按高压力区反推要补运力的站点，支撑 3 个站点的资源评估，踏勘从每周 3 次降到 2 次。</li>
+              <li><strong>数据源治理。</strong>3 类数据源的坐标系和字段口径不一致，制图和验收反复。先统一坐标系与字段规范，做成可复用底表，再把 9 项任务拆到周，按周对齐进度和阻塞点；后续制图直接调底表，新人不用再问口径。</li>
+              <li><strong>交付验收。</strong>3 个项目的交付节点和回款进度不同步，报价、交付、回款散在不同报表。用项目台账和验收清单对齐，每次验收前按清单逐项自检；4 套专题图和 1 份说明通过内部评审，3 个项目 <b>100% 按期验收</b>，回款节点平均提前 3 天。</li>
+              <li><strong>经营分析。</strong>3 个项目的报价、成本、回款难以横向比较。统一进 Excel 台账，按项目、月份、科目三维透视，每月输出经营分析，标出偏差最大的 2 个项目；下一轮报价偏差平均收窄 <b>8%</b>。</li>
+              <li><strong>投标与成本。</strong>协助投标，对接 3 家供应商比价；按材料、人工、工期拆成本，输出报价测算表，把历史报价整理成对照表；支撑 <b>1 个项目中标</b>，报价偏差控制在 5% 以内，测算时间从 5 天降到 3.5 天。</li>
+              <li><strong>客户需求。</strong>客户需求反复、成本口径不一。逐条确认需求，整理 1 份需求清单和交付边界，超边界走变更确认，变更留痕，减少反复。</li>
+              <li><strong>交付文档。</strong>交付材料分散。按需求清单、验收单整理成 3 套模板，项目结束移交，新人能直接接手。</li>
+            </ul>
           </div>
         </article>
       </div>
@@ -725,7 +740,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
 
       <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
       <p class="praise">
-下面两段视频是我的英语口语练习视频，用来展示我真实的口语水平。我的专业需要阅读大量英文文献，还有一门全英文授课课程。长期接触学术英语，让我表达的准确性和流畅度不断提高。比起口音或者舞台式的表达，我更看重能不能把观点讲清楚。
+两段口语记录，没剪辑、没配音，保留原始状态。遥感专业的文献、数据产品说明和技术文档大多是英文，我平时用英文查资料、读方法、写技术记录；口语表达的重点是把问题、方法和结论讲清楚。
       </p>
       <p class="en-cert">CET-6 · 可读英文文献与技术文档</p>
     </div>
@@ -803,7 +818,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
           <div class="tools"><span>rasterio</span><span>SciPy</span><span>geopandas</span><span>pandas</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            基于人口密度、GDP、建筑密度三类栅格，用局部极大值滤波 + 最小间距去重提取三级城市中心（L1/L2/L3）；对每个中心拟合 Clark 距离衰减模型 A·exp(−βd)，用反距离加权最小二乘求衰减系数 β 与拟合优度 R²，从而量化城市单中心/多中心结构；用 WarpedVRT 只裁切目标区域，避免大数据量栅格裁切卡死。
+            基于人口密度、GDP、建筑密度三类栅格，用局部极大值滤波 + 最小间距去重提取三级城市中心（L1/L2/L3）；对每个中心拟合 Clark 距离衰减模型 A·exp(−βd)，用反距离加权最小二乘求衰减系数 β 与拟合优度 R²，量化城市单中心/多中心结构；用 WarpedVRT 只裁切目标区域，避免大数据量栅格裁切卡死。
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
@@ -1031,8 +1046,8 @@ import lprnet_pytorch as lpr                                # 路线 B：LPRNet�
         <div class="promo-copy">
           <span class="tag">AI 宣传片 · 02:03</span>
           <h3>海洋遥感 · 学院 AI 宣传片</h3>
-          <p>为学院制作的 AI 宣传片，主题是海洋遥感。两分零三秒的成片从脚本与分镜开始，用生成式影像串起科考船出海、船载观测、海底地形、数据大屏与港航应用；AI 负责生成镜头，我负责遥感与海洋测绘内容的准确性、镜头取舍和叙事节奏。</p>
-          <div class="promo-meta">脚本 / 分镜 · 生成 / 剪辑 · 1280 × 720</div>
+          <p>片长 2 分 03 秒，按“出海—观测—数据—应用—落版”五段组织。开场用中山大学的科考船和船载设备建立场景，中段把海底地形、测深和数据大屏放进来，后段落到港航、海岸带和课堂，最后以学院落版收尾。全片 30 余个生成镜头，我筛掉了一批只负责好看、但与海洋遥感无关的画面，保留能对应真实观测和数据产品的镜头，再按 20 fps 剪成 1280×720 的网页版。</p>
+          <div class="promo-meta">脚本 / 分镜 · 生成 / 剪辑 · 1280 × 720 · 20 fps</div>
         </div>
       </div>
 
@@ -1127,7 +1142,7 @@ import lprnet_pytorch as lpr                                # 路线 B：LPRNet�
         <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
         <h2>聊聊吧</h2>
         <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-        <p class="sec-sub">长期实习（六个月及以上）随时可以聊，简历和项目代码都能发。</p>
+        <p class="sec-sub">长期实习（六个月及以上）开放中，简历、项目代码和汇报材料都可以发。</p>
       </div>
 
       <div class="contact-grid">
