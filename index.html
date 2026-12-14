@@ -287,6 +287,7 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
   font-size:.845rem;line-height:1.8;color:#374151;
 }
 .card .result b{color:var(--accent);font-weight:680;font-variant-numeric:tabular-nums}
+.card .result strong{color:var(--ink);font-weight:650}
 
 /* 卡片里的代码块：<pre class="codeblock">…</pre>
    深色底 + 等宽字体 + 横向滚动，长行不会撑破卡片 */
@@ -518,6 +519,8 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
   .promo-copy p,.ai-case p{color:#b6bcc6}
 }
 .cards.cards-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#projects .cards{align-items:start}
+#projects .card .body{flex:none}
 @media (max-width:860px){.cards.cards-2{grid-template-columns:1fr}}
 .shot-grid.shot-stack{grid-template-columns:1fr}
 .exp-dir{font-size:.82rem;color:#6b7280;margin:2px 0 8px}
@@ -773,11 +776,13 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
           <div class="tools"><span>Python</span><span>pandas</span><span>xarray</span><span>Matlab</span><span>Newey-West</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            整合 4 类 7 套异构产品——卫星测高海平面异常（CMEMS）、4 套 GRACE 质量解算（CSR / JPL / JPL CRI / GSFC）、两类比容海平面（IAP / SIO）——统一经度约定与时间口径，锁定 2005.01–2023.09 共 225 个月公共时段。针对 GRACE 每年缺 2–4 个月造成的采样偏差，用「扣逐月气候态 + 按可用月求年均」在零插值条件下消除偏差；对逐月序列拟合四项模型提取趋势项，并用 Newey-West 校正自相关。
+            <p><strong>背景。</strong>测高、重力、比容三类海平面产品来自不同机构，单位、基准和覆盖时段都不一致，直接合并会把口径差异当成趋势信号。</p>
+            <p><strong>任务。</strong>把 4 类 7 套产品合成一条可比较的序列，判断 2005–2023 年太平洋海平面上升中，质量项和比容项各占多少。</p>
+            <p><strong>做法。</strong>先按各产品说明统一经度约定与时间基准，锁定 2005.01–2023.09 共 225 个月公共时段；GRACE 每年缺 2–4 个月，不做插值，用扣逐月气候态、按可用月求年均补全；对逐月序列拟合四项模型提取趋势，用 Newey-West 校正自相关，再做 8 种组合的收支闭合和跨产品秩相关检验。</p>
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
-            质量项占测高趋势 <b>52%–59%</b>；8 种组合中 RG + GSFC 收支闭合最优，残差仅 <b>+0.22 mm/yr</b>；<b>76%</b> 海洋像素显著上升，跨产品秩相关 <b>0.963</b> 验证结果一致性。
+            <strong>结果。</strong>质量项解释测高趋势的 <b>52%–59%</b>；RG + GSFC 组合闭合最优，残差 <b>+0.22 mm/yr</b>；<b>76%</b> 海洋像素显著上升，跨产品秩相关 <b>0.963</b>。
           </div>
 
           <div class="evi">
@@ -818,11 +823,13 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
           <div class="tools"><span>rasterio</span><span>SciPy</span><span>geopandas</span><span>pandas</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            基于人口密度、GDP、建筑密度三类栅格，用局部极大值滤波 + 最小间距去重提取三级城市中心（L1/L2/L3）；对每个中心拟合 Clark 距离衰减模型 A·exp(−βd)，用反距离加权最小二乘求衰减系数 β 与拟合优度 R²，量化城市单中心/多中心结构；用 WarpedVRT 只裁切目标区域，避免大数据量栅格裁切卡死。
+            <p><strong>背景。</strong>城市中心边界模糊，单看人口密度容易把居住区误判为中心，需要人口、经济、建筑三个维度都能对上的划分。</p>
+            <p><strong>任务。</strong>从三类 1 km 栅格中提取三级城市中心，并量化武汉是单中心还是多中心结构。</p>
+            <p><strong>做法。</strong>用局部极大值滤波提候选中心，按 6 km 最小间距去重，按 1 / 6 / 12 的配额得到 L1/L2/L3 三级中心；对每个中心拟合 Clark 距离衰减模型 A·exp(−βd)，用反距离加权最小二乘求 β 与 R²；栅格裁切用 WarpedVRT 做虚拟重投影，只算目标区域，避免大影像裁切卡死。</p>
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
-            按 L1 1 个 / L2 6 个 / L3 12 个的配额提取 <b>57 个</b>中心；识别 <b>2 个</b>三维度一致的核心区，输出 <b>3 套</b>专题图，为选址和资源投放提供依据。
+            <strong>结果。</strong>按 L1 1 个 / L2 6 个 / L3 12 个的配额提取 <b>57 个</b>中心；识别 <b>2 个</b>三维度一致的核心区，输出 <b>3 套</b>专题图。
           </div>
 
           <div class="evi">
@@ -866,11 +873,13 @@ r2 = 1 - (np.sum((y - y_pred)**2) / np.sum((y - np.mean(y))**2))</code></pre>
           <div class="tools"><span>C++</span><span>Dijkstra</span><span>Python</span><span>networkx</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            不依赖第三方图算法库，用 C++ 自建公园邻接矩阵与 Dijkstra 最短路径算法，实现按编号 / 类型 / 面积的信息检索；再用 Python + networkx + matplotlib 做成可视化界面，支持查询高亮、面积排序与两公园间最短路径的红色路径绘制。
+            <p><strong>背景。</strong>课程设计要求不依赖第三方图算法库，完成公园信息检索和两公园间最短路径。</p>
+            <p><strong>任务。</strong>用 C++ 手写图结构和 Dijkstra，再做一个能查询、能高亮路径的可视化界面。</p>
+            <p><strong>做法。</strong>自建公园邻接矩阵，实现按编号、类型、面积检索；Dijkstra 用优先队列维护待扩展节点，记录前驱做路径回溯；Python + networkx + matplotlib 做界面，支持查询高亮、面积排序和红色路径绘制；用多组测试用例校验检索结果和路径权重。</p>
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
-            多组测试用例验证系统稳定运行，确认 Dijkstra 在 20 个公园的小尺度地理场景下可行。
+            <strong>结果。</strong>20 个公园的测试场景下，检索和最短路径都能实时返回；多组用例校验通过。
           </div>
 
           <div class="evi">
@@ -916,13 +925,13 @@ r2 = 1 - (np.sum((y - y_pred)**2) / np.sum((y - np.mean(y))**2))</code></pre>
           <div class="tools"><span>ENVI</span><span>ArcGIS</span><span>Landsat-8</span><span>FLAASH</span><span>NDVI</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            <p><strong>预处理</strong>：对 Landsat-8 OLI（30 m）完成辐射定标、FLAASH 大气校正与不规则裁剪；通过真彩色、标准假彩色、城市/农业波段组合、NDVI 与穗帽变换增强水体、滩涂、植被的区分度。</p>
-            <p><strong>分类</strong>：统一训练样本与评价口径，对比最小距离、最大似然、K-Means、ISODATA 4 种方法；用混淆矩阵逐类评估，最大似然法总体精度 <b>76.08%</b>、Kappa <b>0.694</b>，优于 K-Means 0.684 与 ISODATA 0.685。</p>
-            <p><strong>结果</strong>：完成 6 类地物解译（云、裸地、水体、建筑、农田、植被）；误分集中在滩涂与水体交界，后续需补充样本与分区阈值。</p>
+            <p><strong>背景。</strong>长江口滩涂和水体光谱接近，单一分类方法在交界处容易失稳，需要先判断哪种方法更适合这类地物。</p>
+            <p><strong>任务。</strong>完成 Landsat-8 影像预处理，对比 4 种分类方法，给出 6 类地物分类结果和误差来源。</p>
+            <p><strong>做法。</strong>对 Landsat-8 OLI 做辐射定标、FLAASH 大气校正和不规则裁剪；用真彩色、标准假彩色、NDVI 与穗帽变换增强滩涂、水体、植被的区分度；统一训练样本和评价口径，对比最小距离、最大似然、K-Means、ISODATA 四种方法，用混淆矩阵逐类评估。</p>
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
-            完成 <b>6 类</b>地物分类，最大似然法总体精度 <b>76.08%</b>、Kappa <b>0.694</b>；裸地用户精度 49.4%，误分集中在滩涂与水体交界。
+            <strong>结果。</strong>最大似然法总体精度 <b>76.08%</b>、Kappa <b>0.694</b>，完成 <b>6 类</b>地物分类；裸地用户精度 49.4%，误分集中在滩涂与水体交界。
           </div>
 
           <div class="evi">
@@ -960,13 +969,13 @@ r2 = 1 - (np.sum((y - y_pred)**2) / np.sum((y - np.mean(y))**2))</code></pre>
           <div class="tools"><span>GNSS</span><span>RTK</span><span>全站仪</span><span>Matlab</span><span>无人机</span><span>高光谱</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            <p><strong>外业</strong>：按控制点—碎部点顺序，以 3 个片区推进外业，操作 GNSS、全站仪、RTK 完成静态控制测量、图根导线与碎部点采集；GNSS 连续观测 4 小时，逐点记录观测条件、仪器高与超限项。</p>
-            <p><strong>内业</strong>：用 Matlab 编写间接平差程序，完成导线网平差、精度评定与误差椭圆；挑出超限点组织补测；处理无人机正射影像与高光谱数据，完成几何精纠正、分类与精度验证。</p>
-            <p><strong>交付</strong>：按统一模板整理点之记、观测手簿、RINEX、成果图与说明，贯通采集—处理—验证—交付 4 个环节。</p>
+            <p><strong>背景。</strong>测区点位多、观测条件复杂，外业、内业和交付要按同一套顺序推进，否则超限点会反复返工。</p>
+            <p><strong>任务。</strong>完成 3 个片区的控制测量、碎部点采集、导线网平差和成果交付。</p>
+            <p><strong>做法。</strong>按控制点—碎部点顺序推进，操作 GNSS、全站仪、RTK 完成静态控制测量、图根导线和碎部点采集，GNSS 连续观测 4 小时，逐点记录观测条件、仪器高和超限项；内业用 Matlab 写间接平差程序，完成导线网平差、精度评定和误差椭圆；超限点组织补测，无人机正射影像和高光谱数据做几何精纠正、分类和精度验证；最后按统一模板整理点之记、观测手簿、RINEX、成果图和说明。</p>
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
-            完成 <b>3 类</b>仪器、<b>2 类</b>影像、<b>4 个</b>环节的全流程交付，产出地图、报告与说明 <b>3 类</b>成果。
+            <strong>结果。</strong>完成 <b>3 类</b>仪器、<b>2 类</b>影像、<b>4 个</b>环节的全流程作业，超限点全部补测并通过，成果一次验收通过。
           </div>
 
           <div class="evi">
@@ -988,11 +997,13 @@ r2 = 1 - (np.sum((y - y_pred)**2) / np.sum((y - np.mean(y))**2))</code></pre>
           <div class="tools"><span>Python</span><span>OpenCV</span><span>PyTorch</span><span>NumPy</span><span>PIL</span></div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="body">
-            基于 30 万＋ CCPD 样本，传统路线实现「HSV 定位 → 四角点透视校正 → CLAHE + OTSU → 投影分割 → 模板匹配」完整链路，自研「字符间隙排序法」解决窄字符误并错位；深度学习路线搭 LPRNet（Conv×4 → BiLSTM → CTC），实现无需分割的整图序列识别。两条路线共用同一批测试样本，便于对照定位各自的失效模式。
+            <p><strong>背景。</strong>车牌识别里，传统图像处理和深度学习各有失效场景，需要同一批样本对照，才知道错在哪里。</p>
+            <p><strong>任务。</strong>在 30 万+ CCPD 样本上，分别实现传统图像处理链路和 LPRNet 整图识别，用同一批测试样本比较。</p>
+            <p><strong>做法。</strong>传统路线做 HSV 定位、四角点透视校正、CLAHE + OTSU、投影分割和模板匹配；针对窄字符被误并，补了字符间隙排序法。深度学习路线搭 LPRNet（Conv×4 → BiLSTM → CTC），不做字符分割，直接输出整图序列；两条路线共用测试样本，按错误类型归因。</p>
           </div>
           <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
           <div class="result">
-            151 张测试样本上字符准确率 <b>55%–62%</b>；错分主要来自分割不稳定与省份样本偏斜。
+            <strong>结果。</strong>151 张测试样本上字符准确率 <b>55%–62%</b>；错分主要来自分割不稳定和省份样本偏斜。
           </div>
 
           <div class="evi">
