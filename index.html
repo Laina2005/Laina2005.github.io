@@ -787,6 +787,22 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
               <figure><img src="assets/marine-gravity-compare.png" alt="各匹配模式水平位置误差对比"><figcaption>各匹配模式水平位置误差对比</figcaption></figure>
               <figure><img src="assets/marine-gravity-sitan.png" alt="并行 SITAN 滤波器组捕获"><figcaption>并行 SITAN 滤波器组捕获（默认测线 1）</figcaption></figure>
             </div>
+            <span class="evi-label" style="margin-top:14px;display:block">软件界面 · Tkinter 参数界面与四联显示</span>
+            <img class="shot-solo" src="assets/marine-gravity-gui.png" alt="重力匹配导航全仿真软件界面" loading="lazy">
+            <span class="evi-label" style="margin-top:14px;display:block">核心代码 · 五种算法模式，可一键复现</span>
+            <pre class="codeblock"><code># 五种匹配模式（界面左下角切换）
+tercom / sitan / combined / tercom_iccp / sitan_bank（并行 SITAN）
+
+# 运行软件 / 自检 / 一键复现（Windows 下也可双击 run_gui.bat / run_tests.bat）
+python gui_app.py          # 参数界面 + 四联显示
+python tests_core.py       # 10 项核心自检，期望 ALL PASS
+python reproduce_all.py    # 自检 + E1–E8 实验 + 换图验证，与参考 JSON 对照</code></pre>
+            <div class="dl-row">
+              <a class="dl" href="assets/code/marine-gravity-source.zip" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>marine-gravity-source.zip（完整源程序，含 GUI、自检与实验脚本）</a>
+              <a class="dl" href="assets/code/gravity-matching.py" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>gravity-matching.py</a>
+              <a class="dl" href="assets/code/gravity-gui.py" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>gravity-gui.py</a>
+              <a class="dl" href="assets/code/gravity-tests.py" download><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>gravity-tests.py</a>
+            </div>
           </div>
         </article>
 
