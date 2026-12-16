@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
 <title>莱娜 · 遥感科学与技术</title>
-<meta name="description" content="莱娜，中山大学遥感科学与技术专业大三学生。开放长期实习（六个月及以上），作品集收录 6 个项目的完整成果与代码。">
+<meta name="description" content="莱娜，中山大学遥感科学与技术专业大三学生。开放长期实习（六个月及以上），作品集收录 7 个项目的完整成果与代码。">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://laina2005.github.io/">
 
@@ -758,10 +758,38 @@ section[id]{scroll-margin-top:calc(var(--navh) + 20px)}
         <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
         <h2>Projects</h2>
         <!-- ✏️ 可改：只改这一处的中文/英文，尖括号里的东西别动 -->
-        <p class="sec-sub">六个项目覆盖数据整合、统计建模、算法实现与空间制图；每个项目均附汇报 PPT、代码、地图或演示视频。</p>
+        <p class="sec-sub">七个项目覆盖数据整合、统计建模、算法实现与空间制图；每个项目均附汇报 PPT、代码、地图或演示视频。</p>
       </div>
 
       <div class="cards cards-2">
+
+        <!-- ==================== 项目 0 · 海洋重力匹配导航 ==================== -->
+        <article class="card">
+          <div class="card-top">
+            <h3>海洋重力匹配导航系统全仿真</h3>
+            <span class="role">算法仿真</span>
+          </div>
+          <p class="date">2026.11 – 2026.12</p>
+          <div class="tools"><span>Python</span><span>NumPy</span><span>SciPy</span><span>Matplotlib</span><span>Tkinter</span></div>
+          <div class="body">
+            <p>水下航行器无法接收 GNSS，惯性导航误差随时间累积，长航时可达数海里，需要靠重力匹配定期修正。项目要搭一套完整闭环仿真：合成重力基准图、惯导与重力仪量测模型、匹配算法、可视化界面和可复现的实验。做法是生成含特征区与平缓区的合成重力场，复现 TERCOM 与 SITAN，并提出“TERCOM 捕获 + SITAN 跟踪 + TERCOM 看门狗”的组合策略；针对单 SITAN 捕获范围有限、初差过大易发散的问题，实现 49 个初始假设并行的 SITAN 滤波器组和 ICCP 等值线精匹配；用 Tkinter 做参数界面与四联显示，配套 10 项自检与一键复现脚本，完成 8 组实验加换图留出验证。结果是组合算法收敛后水平 RMS 约 <b>165 m</b>，较纯惯导提升约 <b>25 倍</b>；并行 SITAN 在默认测线 1 上 <b>260 s</b> 完成捕获、收敛后约 <b>126 m</b>；基准图误差是精度主导项，平缓区精度明显退化。项目用 AI 协作完成，我负责口径核对、数据复验与结论把关。</p>
+          </div>
+          <div class="evi">
+            <span class="evi-label">证明材料</span>
+            <a class="pdfbox" href="assets/pdf/marine-gravity-nav.pdf" target="_blank" rel="noopener">
+              <span class="pdf-ico">PDF</span>
+              <span>
+                <span class="pdf-t">成果报告 · 海洋重力匹配导航系统全仿真</span><br>
+                <span class="pdf-s">系统设计、四类匹配算法、8 组实验与换图验证（在线查看 / 下载）</span>
+              </span>
+            </a>
+            <div class="shot-grid shot-stack">
+              <figure><img src="assets/marine-gravity-compare.png" alt="各匹配模式水平位置误差对比"><figcaption>各匹配模式水平位置误差对比</figcaption></figure>
+              <figure><img src="assets/marine-gravity-sitan.png" alt="并行 SITAN 滤波器组捕获"><figcaption>并行 SITAN 滤波器组捕获（默认测线 1）</figcaption></figure>
+            </div>
+          </div>
+        </article>
+
 
         <!-- ==================== 项目 1 ==================== -->
         <article class="card">
